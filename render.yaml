@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sheets-agent
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /healthz
+    # Dockerfile at repo root will be used automatically
+    envVars:
+      - key: MOONSHOT_API_KEY
+        sync: false  # set in Render Dashboard (secret)
+      - key: MOONSHOT_BASE_URL
+        value: https://api.moonshot.cn/v1
+      - key: MOONSHOT_MODEL
+        value: kimi-k2-0711-preview
+      - key: SHEETS_API_KEY
+        sync: false  # set in Render Dashboard (secret)
+      - key: SPREADSHEET_ID
+        sync: false  # set in Render Dashboard
+      - key: SHEET_TITLE
+        value: 工作表1
+      - key: MAX_TOOL_CALL_ROUNDS
+        value: "30"
+      - key: SHEETS_MAX_ROWS
+        value: "5000"
+
